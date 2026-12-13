@@ -1,11 +1,19 @@
 import { getSettings } from "./settings.js";
 import { getVar } from "./gameInterface.js";
+import { findRealisticMapLocation } from "./realisticMapLocations.js";
 
 const hoveringTooltip = new (function() {
     let recentlyShown = false;
+    let hoveredMapLocation = null;
     this.display = () => {}; // this gets populated by the modified game script
     this.active = false;
     this.canvasPixelScale = 1;
+    this.setMapLocation = (mapName, x, y) => {
+        hoveredMapLocation = findRealisticMapLocation(mapName, x, y);
+    };
+    this.formatCoordinateText = text =>
+        this.active && hoveredMapLocation ? `${text} ${hoveredMapLocation}` : text;
+
     function handler(e) {
         if (!getSettings().hoveringTooltip || !getVar("gameState") || recentlyShown) return;
         let x, y;

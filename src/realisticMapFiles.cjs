@@ -1,0 +1,1 @@
+module.exports = require.context("./maps/", false, /^(?!.*-test\d*\.json$).*\.json$/i);

@@ -1,13 +1,17 @@
 import ModUtils, { insert } from "../modUtils.js"
 
-export default (/** @type {ModUtils} */ { modifyCode, insertCode, replaceRawCode, waitForMinification }) => {
+export default (/** @type {ModUtils} */ { modifyCode, insertCode, replace, replaceRawCode, waitForMinification }) => {
 
     modifyCode(`
         ${insert(`__fx.hoveringTooltip.display = function(mouseX, mouseY) {
             var coordX = bO.hP(mouseX), coordY = bO.hR(mouseY), point = bO.ez(bO.fW(coordX, coordY));
-            if (bO.isInMapBounds(coordX, coordY)) (function(lj, lk, en) {
-                a6b(lj, lk, en);
-            }(mouseX, mouseY, point))
+			if (bO.isInMapBounds(coordX, coordY)) {
+				__fx.hoveringTooltip.setMapLocation(1 === aE.data.mapType ? bV.xa.aBN[bV.fR].name : null,
+					bP.ft(point >> 2), bP.fv(point >> 2));
+				(function(lj, lk, en) {
+					a6b(lj, lk, en);
+				}(mouseX, mouseY, point))
+			}
         }`)}
         this.click = function(lj, lk, a39) {
 		var hO = bO.hP(lj);
@@ -31,6 +35,11 @@ export default (/** @type {ModUtils} */ { modifyCode, insertCode, replaceRawCode
 			return false;
 		}
         /*...*/}`)
+
+	replace(
+		`aAx(55,0);aAc(220,aB3,55,player,bE.qT,bE.qQ,-1,aAi`,
+		`aAx(55,0);aB3=__fx.hoveringTooltip.formatCoordinateText(aB3),aAc(220,aB3,55,player,bE.qT,bE.qQ,-1,aAi`
+	);
 
     insertCode(`player = aQ.eF(eR);
 		if ((game.gIsReplay || game.gIsObserver) /* here */ && player !== game.playerId) { game.playerId = player; someObj.someFn(); }
