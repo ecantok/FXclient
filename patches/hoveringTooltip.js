@@ -1,17 +1,26 @@
 import ModUtils, { insert } from "../modUtils.js"
 
-export default (/** @type {ModUtils} */ { modifyCode, insertCode, replace, replaceRawCode, waitForMinification }) => {
+export const requiredVariables = ["game"];
+
+export default (/** @type {ModUtils} */ { modifyCode, insertCode, replaceRawCode, matchRawCode, safeDictionary, waitForMinification }) => {
+
+    // capture the minified names of the map list expression (mapRoot.mapList.mapArray[mapRoot.mapCurrent].name)
+    // from the game's own map info panel code; matchRawCode fails the build with a clear error if a game
+    // update changes the surrounding code, instead of silently breaking the feature at runtime
+    const { mapRoot, mapList, mapArray, mapCurrent } = matchRawCode(
+        `if(mapRoot.mapList.mapArray[mapRoot.mapCurrent].name.length){infoFn(__L([mapRoot.mapList.mapArray[mapRoot.mapCurrent].name]))}`
+    );
 
     modifyCode(`
         ${insert(`__fx.hoveringTooltip.display = function(mouseX, mouseY) {
             var coordX = bO.hP(mouseX), coordY = bO.hR(mouseY), point = bO.ez(bO.fW(coordX, coordY));
-			if (bO.isInMapBounds(coordX, coordY)) {
-				__fx.hoveringTooltip.setMapLocation(1 === aE.data.mapType ? bV.xa.aBN[bV.fR].name : null,
-					bP.ft(point >> 2), bP.fv(point >> 2));
-				(function(lj, lk, en) {
-					a6b(lj, lk, en);
-				}(mouseX, mouseY, point))
-			}
+            if (bO.isInMapBounds(coordX, coordY)) {
+                __fx.hoveringTooltip.setMapLocation(1 === game.data.mapType ? mapRoot.mapList.mapArray[mapRoot.mapCurrent].name : null,
+                    bO.ft(point >> 2), bO.fv(point >> 2));
+                (function(lj, lk, en) {
+                    a6b(lj, lk, en);
+                }(mouseX, mouseY, point))
+            }
         }`)}
         this.click = function(lj, lk, a39) {
 		var hO = bO.hP(lj);
@@ -34,12 +43,13 @@ export default (/** @type {ModUtils} */ { modifyCode, insertCode, replace, repla
 			a6b(lj, lk, en);
 			return false;
 		}
-        /*...*/}`)
+        /*...*/}`, { dictionary: { game: safeDictionary.game, mapRoot, mapList, mapArray, mapCurrent } })
 
-	replace(
-		`aAx(55,0);aAc(220,aB3,55,player,bE.qT,bE.qQ,-1,aAi`,
-		`aAx(55,0);aB3=__fx.hoveringTooltip.formatCoordinateText(aB3),aAc(220,aB3,55,player,bE.qT,bE.qQ,-1,aAi`
-	);
+    // append the hovered map location name after the coordinates in the tooltip text
+    replaceRawCode(
+        `align(55,0);draw(220,coords,55,player,c1.qa,c2.qX,-1,flag,undefined,undefined,true)`,
+        `align(55,0);coords=__fx.hoveringTooltip.formatCoordinateText(coords),draw(220,coords,55,player,c1.qa,c2.qX,-1,flag,undefined,undefined,true)`
+    );
 
     insertCode(`player = aQ.eF(eR);
 		if ((game.gIsReplay || game.gIsObserver) /* here */ && player !== game.playerId) { game.playerId = player; someObj.someFn(); }
