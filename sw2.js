@@ -1,4 +1,4 @@
-const cacheName = "1797264635690"; // this gets replaced by the build script
+const cacheName = "1797347171870"; // this gets replaced by the build script
 
 self.addEventListener("install", (e) => {
   console.log("[Service Worker] Install", cacheName);

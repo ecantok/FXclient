@@ -4340,7 +4340,7 @@ function cL() {
 		var coordX = bP.i2(mouseX),
 			coordY = bP.i4(mouseY),
 			point = bP.fb(bP.g8(coordX, coordY));
-		bP.i5(coordX, coordY) && (__fx.hoveringTooltip.setMapLocation(1 === aE.data.mapType ? bV.xa.aBN[bV.fR].name : null, bP.ft(point >> 2), bP.fv(point >> 2)), aAW(mouseX, mouseY, point))
+		bP.i5(coordX, coordY) && (__fx.hoveringTooltip.setMapLocation(1 === aE.data.mapType ? bV.yD.aBy[bV.fR].name : null, bP.ft(point >> 2), bP.fv(point >> 2)), aAW(mouseX, mouseY, point))
 	}, this.click = function(mO, mP, a6r) {
 		var i1 = bP.i2(mO),
 			i3 = bP.i4(mP),
@@ -4584,8 +4584,8 @@ function cN() {
 			player = 0;
 		ad.fg(fP) ? ad.fc(fP) ? aBe = L(72, [aBe]) : (player = ad.fd(fP), (aE.hu || aE.hv) && !1 === __fx.hoveringTooltip.active && player !== aE.fV && (aE.fV = player, bg.aBf()), pe = L(73, [bD.p9.a7x(ah.a5Z[player], bD.tp.vs(0, 10), 150)]) +
 			"   ", pe = (pe += L(74, [bD.pi.a3z(ah.hn[player])]) + "   ") + L(75, [bD.pi.a3z(ah.hZ[player])]) + "   ", aE.il && (aBg = bj.a5C[bj.lW[bj.fj[player]]], pe += L(76) + ": " + aBg + "   "), bD.h7.kW(player) && (pe += L(77) + ": " +
-				aF.lK[aF.iY[player]] + "   "), aBe = pe = (pe += L(78, [player]) + "   ") + L(79, [aBe]), aBJ = !0) : aBe = ad.fq(fP) ? L(80, [aBe]) + "   #" + ad.fT(fP) : L(81, [aBe]), aBY(55, 0), aBD(220, aBe, 55, player, bE.qa, bE.qX, -1,
-			aBJ, void 0, void 0, !0)
+				aF.lK[aF.iY[player]] + "   "), aBe = pe = (pe += L(78, [player]) + "   ") + L(79, [aBe]), aBJ = !0) : aBe = ad.fq(fP) ? L(80, [aBe]) + "   #" + ad.fT(fP) : L(81, [aBe]), aBY(55, 0), aBD(220, aBe = __fx.hoveringTooltip
+			.formatCoordinateText(aBe), 55, player, bE.qa, bE.qX, -1, aBJ, void 0, void 0, !0)
 	}, this.aAi = function(aBh) {
 		var m4 = bQ.z,
 			player = m4.n3[aBh] >> 3,
